@@ -36,6 +36,7 @@ function parseCSV(text) {
       value = "";
     } else if ((char === "\n" || char === "\r") && !insideQuotes) {
       if (char === "\r" && next === "\n") i++;
+
       row.push(value.trim());
 
       if (row.some(cell => cell !== "")) {
@@ -166,6 +167,18 @@ function getStatusClass(status) {
 }
 
 // =========================================
+// SAFE ELEMENT ACCESS
+// =========================================
+
+function setText(id, value) {
+  const element = document.getElementById(id);
+
+  if (element) {
+    element.textContent = value;
+  }
+}
+
+// =========================================
 // STATISTICS
 // =========================================
 
@@ -182,36 +195,63 @@ function countByType(keywords) {
 function updateStatistics() {
   const total = libraries.length;
 
-  document.getElementById("totalLGUs").textContent =
-    TOTAL_LGUS.toLocaleString("en-US");
+  // Total LGUs
+  setText(
+    "totalLGUs",
+    TOTAL_LGUS.toLocaleString("en-US")
+  );
 
-  document.getElementById("affiliatedLibraries").textContent =
-    total.toLocaleString("en-US");
+  // Affiliated Public Libraries
+  setText(
+    "affiliatedLibraries",
+    total.toLocaleString("en-US")
+  );
 
-  // LGU coverage remains pending until its
-  // geographic counting methodology is finalized.
-  document.getElementById("lguCoverage").textContent = "—";
+  // Library-to-LGU Ratio
+  const coverageRate = TOTAL_LGUS > 0
+    ? (total / TOTAL_LGUS) * 100
+    : 0;
 
-  document.getElementById("regionalLibraries").textContent =
-    countByType(["regional"]).toLocaleString("en-US");
+  setText(
+    "lguCoverage",
+    `${coverageRate.toFixed(2)}%`
+  );
 
-  document.getElementById("provincialLibraries").textContent =
-    countByType(["provincial"]).toLocaleString("en-US");
+  // Statistics by Library Type
+  setText(
+    "regionalLibraries",
+    countByType(["regional"]).toLocaleString("en-US")
+  );
 
-  document.getElementById("congressionalLibraries").textContent =
-    countByType(["congressional", "district"]).toLocaleString("en-US");
+  setText(
+    "provincialLibraries",
+    countByType(["provincial"]).toLocaleString("en-US")
+  );
 
-  document.getElementById("cityLibraries").textContent =
-    countByType(["city"]).toLocaleString("en-US");
+  setText(
+    "congressionalLibraries",
+    countByType(["congressional", "district"]).toLocaleString("en-US")
+  );
 
-  document.getElementById("municipalLibraries").textContent =
-    countByType(["municipal"]).toLocaleString("en-US");
+  setText(
+    "cityLibraries",
+    countByType(["city"]).toLocaleString("en-US")
+  );
 
-  document.getElementById("brcLibraries").textContent =
-    countByType(["barangay reading center", "brc"]).toLocaleString("en-US");
+  setText(
+    "municipalLibraries",
+    countByType(["municipal"]).toLocaleString("en-US")
+  );
 
-  document.getElementById("locallyFundedProjects").textContent =
-    countByType(["locally funded"]).toLocaleString("en-US");
+  setText(
+    "brcLibraries",
+    countByType(["barangay reading center", "brc"]).toLocaleString("en-US")
+  );
+
+  setText(
+    "locallyFundedProjects",
+    countByType(["locally funded"]).toLocaleString("en-US")
+  );
 }
 
 // =========================================
@@ -222,6 +262,8 @@ function populateFilters() {
   const regionFilter = document.getElementById("regionFilter");
   const provinceFilter = document.getElementById("provinceFilter");
   const typeFilter = document.getElementById("typeFilter");
+
+  if (!regionFilter || !provinceFilter || !typeFilter) return;
 
   const regions = [...new Set(
     libraries.map(item => item.region).filter(Boolean)
@@ -251,8 +293,13 @@ function populateFilters() {
 }
 
 function updateProvinceFilter() {
-  const region = document.getElementById("regionFilter").value;
+  const regionFilter = document.getElementById("regionFilter");
   const provinceFilter = document.getElementById("provinceFilter");
+
+  if (!regionFilter || !provinceFilter) return;
+
+  const region = regionFilter.value;
+  const previousValue = provinceFilter.value;
 
   const filtered = libraries.filter(item =>
     !region || item.region === region
@@ -269,6 +316,10 @@ function updateProvinceFilter() {
     provinceFilter.innerHTML +=
       `<option value="${escapeHTML(province)}">${escapeHTML(province)}</option>`;
   });
+
+  if (provinces.includes(previousValue)) {
+    provinceFilter.value = previousValue;
+  }
 }
 
 // =========================================
@@ -279,6 +330,8 @@ function displayLibraries(data) {
   const grid = document.getElementById("libraryGrid");
   const resultCount = document.getElementById("resultCount");
   const emptyState = document.getElementById("emptyState");
+
+  if (!grid || !resultCount || !emptyState) return;
 
   resultCount.textContent =
     `${data.length.toLocaleString("en-US")} libraries found`;
@@ -291,7 +344,7 @@ function displayLibraries(data) {
 
   emptyState.hidden = true;
 
-  grid.innerHTML = data.map((library, index) => `
+  grid.innerHTML = data.map(library => `
     <article class="library-card">
 
       <h3>${escapeHTML(library.name)}</h3>
@@ -335,16 +388,21 @@ function displayLibraries(data) {
 // =========================================
 
 function filterLibraries() {
-  const search = normalize(
-    document.getElementById("searchInput").value
-  ).toLowerCase();
+  const searchInput = document.getElementById("searchInput");
+  const regionFilter = document.getElementById("regionFilter");
+  const provinceFilter = document.getElementById("provinceFilter");
+  const typeFilter = document.getElementById("typeFilter");
 
-  const region = document.getElementById("regionFilter").value;
-  const province = document.getElementById("provinceFilter").value;
-  const type = document.getElementById("typeFilter").value;
+  if (!searchInput || !regionFilter || !provinceFilter || !typeFilter) {
+    return;
+  }
+
+  const search = normalize(searchInput.value).toLowerCase();
+  const region = regionFilter.value;
+  const province = provinceFilter.value;
+  const type = typeFilter.value;
 
   const filtered = libraries.filter(library => {
-
     const searchable = [
       library.name,
       library.id,
@@ -371,6 +429,11 @@ function filterLibraries() {
 // =========================================
 
 function createDetailsDialog() {
+  // Avoid creating duplicate dialogs
+  if (document.getElementById("libraryDialog")) {
+    return document.getElementById("libraryDialog");
+  }
+
   const dialog = document.createElement("dialog");
   dialog.id = "libraryDialog";
 
@@ -413,6 +476,8 @@ function createDetailsDialog() {
     .dialog-content {
       padding: 28px;
       position: relative;
+      overflow-y: auto;
+      max-height: 85vh;
     }
 
     .dialog-close {
@@ -496,6 +561,8 @@ function createDetailsDialog() {
 function showLibraryDetails(library) {
   const dialog = document.getElementById("libraryDialog");
   const content = document.getElementById("profileContent");
+
+  if (!dialog || !content) return;
 
   const safeWebsite = /^https?:\/\//i.test(library.website)
     ? library.website
@@ -590,6 +657,7 @@ function downloadDirectory() {
   ];
 
   const csv = "\uFEFF" + rows.join("\r\n");
+
   const blob = new Blob([csv], {
     type: "text/csv;charset=utf-8;"
   });
@@ -610,9 +678,12 @@ function downloadDirectory() {
 
 async function loadLibraries() {
   const resultCount = document.getElementById("resultCount");
+  const grid = document.getElementById("libraryGrid");
 
   try {
-    resultCount.textContent = "Loading library records...";
+    if (resultCount) {
+      resultCount.textContent = "Loading library records...";
+    }
 
     const response = await fetch(CSV_URL);
 
@@ -623,25 +694,39 @@ async function loadLibraries() {
     const csvText = await response.text();
     const records = parseCSV(csvText);
 
+    if (!records.length) {
+      throw new Error("No records were found in the published spreadsheet.");
+    }
+
     libraries = records
       .map(prepareLibrary)
       .filter(library => library.name !== "");
 
+    // Update all statistics after successful data loading
     updateStatistics();
-    populateFilters();
-    displayLibraries(libraries);
 
+    // Populate filters and directory
+    populateFilters();
+    filterLibraries();
+
+    // Create library profile dialog
     createDetailsDialog();
 
   } catch (error) {
     console.error("Directory loading error:", error);
 
-    resultCount.textContent = "Unable to load directory data.";
+    if (resultCount) {
+      resultCount.textContent = "Unable to load directory data.";
+    }
 
-    document.getElementById("libraryGrid").innerHTML = `
-      <p>We could not retrieve the library records.
-      Please refresh the page or try again later.</p>
-    `;
+    if (grid) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <strong>Unable to load the public library directory.</strong><br>
+          Please refresh the page or try again later.
+        </div>
+      `;
+    }
   }
 }
 
@@ -649,23 +734,42 @@ async function loadLibraries() {
 // EVENT LISTENERS
 // =========================================
 
-document.getElementById("searchInput")
-  .addEventListener("input", filterLibraries);
+function initializeDirectory() {
+  const searchInput = document.getElementById("searchInput");
+  const regionFilter = document.getElementById("regionFilter");
+  const provinceFilter = document.getElementById("provinceFilter");
+  const typeFilter = document.getElementById("typeFilter");
+  const downloadButton = document.getElementById("downloadCsv");
 
-document.getElementById("regionFilter")
-  .addEventListener("change", () => {
-    updateProvinceFilter();
-    filterLibraries();
-  });
+  if (searchInput) {
+    searchInput.addEventListener("input", filterLibraries);
+  }
 
-document.getElementById("provinceFilter")
-  .addEventListener("change", filterLibraries);
+  if (regionFilter) {
+    regionFilter.addEventListener("change", () => {
+      updateProvinceFilter();
+      filterLibraries();
+    });
+  }
 
-document.getElementById("typeFilter")
-  .addEventListener("change", filterLibraries);
+  if (provinceFilter) {
+    provinceFilter.addEventListener("change", filterLibraries);
+  }
 
-document.getElementById("downloadCsv")
-  .addEventListener("click", downloadDirectory);
+  if (typeFilter) {
+    typeFilter.addEventListener("change", filterLibraries);
+  }
+
+  if (downloadButton) {
+    downloadButton.addEventListener("click", downloadDirectory);
+  }
+
+  loadLibraries();
+}
 
 // START APPLICATION
-loadLibraries();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeDirectory);
+} else {
+  initializeDirectory();
+}
