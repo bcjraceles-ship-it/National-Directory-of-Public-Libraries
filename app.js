@@ -3,15 +3,6 @@
    NATIONAL DIRECTORY OF AFFILIATED PUBLIC LIBRARIES
    National Library of the Philippines
    Public Libraries Division
-
-   Features:
-   - Google Sheets CSV data connection
-   - Dynamic library statistics
-   - Library-to-LGU Ratio
-   - Search and combined filters
-   - Search-first directory display
-   - Individual library details
-   - Downloadable directory
 ========================================================= */
 
 
@@ -44,9 +35,7 @@ function setText(id, value) {
 }
 
 function normalizeText(value) {
-  return String(value || "")
-    .trim()
-    .toLowerCase();
+  return String(value || "").trim().toLowerCase();
 }
 
 function escapeHTML(value) {
@@ -309,7 +298,7 @@ function showInitialDirectoryMessage() {
 
 
 /* =========================================================
-   8. DISPLAY LIBRARY CARDS
+   8. COMPACT LIBRARY CARDS
 ========================================================= */
 
 function displayLibraries(results) {
@@ -349,42 +338,31 @@ function displayLibraries(results) {
     emptyState.hidden = true;
   }
 
-  results.forEach((library, index) => {
+  results.forEach(library => {
     const card = document.createElement("div");
 
     card.className = "library-card";
 
-    const status = library.status || "Not specified";
-
     card.innerHTML = `
       <div class="library-card-content">
 
-        <div class="library-card-top">
-          <span class="library-type">
-            ${escapeHTML(library.type || "Public Library")}
-          </span>
-          <span class="library-status">
-            ${escapeHTML(status)}
-          </span>
-        </div>
-
         <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
 
-        <p class="library-location">
-          ${escapeHTML(library.municipality)}
-          ${library.province
-            ? ", " + escapeHTML(library.province)
-            : ""}
+        <p class="library-pplid">
+          PPLID: ${escapeHTML(library.pplid || "Not available")}
         </p>
 
-        <p class="library-region">
-          ${escapeHTML(library.region)}
-        </p>
+        <div class="library-type">
+          ${escapeHTML(library.type || "Not specified")}
+        </div>
+
+        <div class="library-status">
+          ${escapeHTML(library.status || "Not available")}
+        </div>
 
         <button
           type="button"
           class="view-details-btn"
-          data-library-index="${index}"
         >
           View Library Details
         </button>
@@ -392,11 +370,10 @@ function displayLibraries(results) {
       </div>
     `;
 
-    const detailsButton = card.querySelector(".view-details-btn");
-
-    detailsButton.addEventListener("click", () => {
-      showLibraryDetails(library);
-    });
+    card.querySelector(".view-details-btn")
+      .addEventListener("click", () => {
+        showLibraryDetails(library);
+      });
 
     libraryGrid.appendChild(card);
   });
@@ -701,7 +678,6 @@ async function loadLibraries() {
     const csvText = await response.text();
     const rows = parseCSV(csvText);
 
-    // The first row contains the CSV column headings.
     libraries = rows
       .slice(1)
       .filter(row => row.length >= 6)
@@ -711,7 +687,7 @@ async function loadLibraries() {
     updateStatistics();
     populateFilters();
 
-    // Important: Do not display all records on initial load.
+    // Keep the directory empty until the user searches or filters.
     showInitialDirectoryMessage();
 
   } catch (error) {
@@ -725,6 +701,7 @@ async function loadLibraries() {
 
     if (emptyState) {
       emptyState.hidden = false;
+
       emptyState.innerHTML = `
         <div class="empty-state-content">
           <h3>Unable to load the directory</h3>
