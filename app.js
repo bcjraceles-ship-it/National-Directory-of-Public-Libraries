@@ -343,6 +343,22 @@ function displayLibraries(results) {
 
     card.className = "library-card";
 
+    const regionHTML = library.region.trim()
+      ? `
+        <p class="library-region">
+          ${escapeHTML(library.region)}
+        </p>
+      `
+      : "";
+
+    const statusHTML = library.status.trim()
+      ? `
+        <div class="library-status">
+          ${escapeHTML(library.status)}
+        </div>
+      `
+      : "";
+
     card.innerHTML = `
       <div class="library-card-content">
 
@@ -352,13 +368,9 @@ function displayLibraries(results) {
           PPLID: ${escapeHTML(library.pplid || "Not available")}
         </p>
 
-        <div class="library-type">
-          ${escapeHTML(library.type || "Not specified")}
-        </div>
+        ${regionHTML}
 
-        <div class="library-status">
-          ${escapeHTML(library.status || "Not available")}
-        </div>
+        ${statusHTML}
 
         <button
           type="button"
