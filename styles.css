@@ -11,19 +11,15 @@
   --accent-red: #da3d26;
   --light-blue: #eaf1ff;
   --pale-blue: #f4f7ff;
-
   --text: #243447;
   --muted: #68788a;
   --border: #e2e8f0;
   --white: #ffffff;
   --background: #f7f9fc;
-
   --shadow: 0 4px 18px rgba(0, 45, 100, 0.07);
 }
 
-/* =========================================
-   GENERAL
-========================================= */
+/* GENERAL */
 
 * {
   margin: 0;
@@ -53,9 +49,7 @@ select {
   font-family: inherit;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+/* HEADER */
 
 .site-header {
   width: 100%;
@@ -135,81 +129,37 @@ select {
 }
 
 /* =========================================
-   HERO SECTION
+   HERO SECTION - FULL WIDTH IMAGE BANNER
 ========================================= */
 
 .hero {
-  min-height: 440px;
-  background: linear-gradient(
-    120deg,
-    #003780,
-    #004aad
-  );
-
+  width: 100%;
+  min-height: 430px;
+  background-image: url("header-banner.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 75px 25px;
   position: relative;
   overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 50%;
-  top: -280px;
-  right: -100px;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 50%;
-  bottom: -280px;
-  left: -100px;
-}
+/* Hide the original text because the banner is image-only */
 
 .hero-content {
-  max-width: 850px;
-  position: relative;
-  z-index: 1;
+  display: none;
 }
 
-.eyebrow {
-  color: #ffb5a8;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
+.hero::before,
+.hero::after {
+  display: none;
 }
 
-.hero h1 {
-  color: var(--white);
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -1.5px;
-  margin-bottom: 20px;
-}
-
-.hero-subtitle {
-  color: #e3edff;
-  font-size: 17px;
-  max-width: 650px;
-  margin: auto;
-}
-
-/* =========================================
-   GENERAL SECTIONS
-========================================= */
+/* GENERAL SECTIONS */
 
 .statistics-section,
 .directory-section,
@@ -245,9 +195,7 @@ select {
   font-size: 14px;
 }
 
-/* =========================================
-   STATISTICS DASHBOARD
-========================================= */
+/* STATISTICS DASHBOARD */
 
 .statistics-section {
   background: var(--background);
@@ -285,14 +233,12 @@ select {
   border-radius: 12px;
   padding: 27px 18px;
   min-height: 135px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   gap: 5px;
-
   box-shadow: var(--shadow);
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -329,9 +275,7 @@ select {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* =========================================
-   DIRECTORY SECTION
-========================================= */
+/* DIRECTORY SECTION */
 
 .directory-section {
   max-width: 1250px;
@@ -414,9 +358,7 @@ a:focus-visible {
   margin-bottom: 20px;
 }
 
-/* =========================================
-   LIBRARY CARDS
-========================================= */
+/* LIBRARY CARDS */
 
 .library-grid {
   display: grid;
@@ -470,9 +412,7 @@ a:focus-visible {
   width: 100%;
 }
 
-/* =========================================
-   STATUS BADGES
-========================================= */
+/* STATUS BADGES */
 
 .status-tag {
   display: inline-block;
@@ -504,9 +444,7 @@ a:focus-visible {
   color: #475569;
 }
 
-/* =========================================
-   EMPTY STATE
-========================================= */
+/* EMPTY STATE */
 
 .empty-state {
   text-align: center;
@@ -519,9 +457,7 @@ a:focus-visible {
   margin-bottom: 8px;
 }
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
+/* ABOUT SECTION */
 
 .about-section {
   background: var(--light-blue);
@@ -533,9 +469,7 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
-/* =========================================
-   LIBRARY PROFILE DIALOG
-========================================= */
+/* LIBRARY PROFILE DIALOG */
 
 #libraryDialog {
   width: min(600px, 92%);
@@ -583,9 +517,7 @@ a:focus-visible {
   color: var(--navy);
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+/* FOOTER */
 
 .site-footer {
   background: var(--deep-blue);
@@ -612,9 +544,7 @@ a:focus-visible {
   color: #aebdce;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 800px) {
 
@@ -655,12 +585,9 @@ a:focus-visible {
   }
 
   .hero {
-    min-height: 350px;
-    padding: 60px 20px;
-  }
-
-  .hero-subtitle {
-    font-size: 14px;
+    min-height: 250px;
+    background-size: cover;
+    background-position: center;
   }
 
   .statistics-section,
