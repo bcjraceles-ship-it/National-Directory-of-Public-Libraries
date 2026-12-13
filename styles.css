@@ -141,8 +141,7 @@ select {
 
 .hero {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
+  height: clamp(300px, 38vw, 520px);
   min-height: 0;
 
   background-image: url("./header-banner.png");
@@ -678,7 +677,7 @@ a:focus-visible {
   }
 
   .hero {
-    aspect-ratio: 16 / 9;
+    height: clamp(190px, 55vw, 280px);
   }
 
   .hero-content {
