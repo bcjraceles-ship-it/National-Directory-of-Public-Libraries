@@ -754,6 +754,22 @@ async function loadLibraries() {
 
 
 /* =========================================================
+   13B. HEADER HEIGHT (used by the hero size and anchor scrolling)
+========================================================= */
+
+function updateHeaderOffset() {
+  const header = document.querySelector(".site-header");
+
+  if (!header) return;
+
+  document.documentElement.style.setProperty(
+    "--header-height",
+    `${header.offsetHeight}px`
+  );
+}
+
+
+/* =========================================================
    14. INITIALIZE EVENT LISTENERS
 ========================================================= */
 
@@ -786,6 +802,10 @@ function initializeDirectory() {
   if (downloadButton) {
     downloadButton.addEventListener("click", downloadDirectory);
   }
+
+  updateHeaderOffset();
+  window.addEventListener("resize", updateHeaderOffset);
+  window.addEventListener("load", updateHeaderOffset);
 
   initializeDialog();
   loadLibraries();
