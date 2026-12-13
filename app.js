@@ -302,6 +302,50 @@ function showInitialDirectoryMessage() {
    8. COMPACT LIBRARY CARDS
 ========================================================= */
 
+function getStatusBadgeHTML(status) {
+  const value = String(status || "").trim();
+
+  if (value === "" || value === "-") return "";
+
+  const normalized = normalizeText(value);
+
+  let background = "#6b7280";
+  let color = "#ffffff";
+
+  if (normalized.includes("closed")) {
+    // CLOSED and TEMPORARILY CLOSED
+    background = "#c62828";
+    color = "#ffffff";
+  } else if (normalized === "inactive") {
+    background = "#ffc107";
+    color = "#3b2f00";
+  } else if (normalized === "active") {
+    background = "#0047ab";
+    color = "#ffffff";
+  }
+
+  return `
+    <span
+      class="library-status"
+      style="
+        align-self: flex-start;
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: ${background};
+        color: ${color};
+      "
+    >
+      ${escapeHTML(value)}
+    </span>
+  `;
+}
+
+
 function displayLibraries(results) {
   const libraryGrid = getElement("libraryGrid");
   const emptyState = getElement("emptyState");
@@ -365,6 +409,8 @@ function displayLibraries(results) {
         <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
 
         ${locationHTML}
+
+        ${getStatusBadgeHTML(library.status)}
 
         <button
           type="button"
