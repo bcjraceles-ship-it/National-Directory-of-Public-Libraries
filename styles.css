@@ -1,4 +1,3 @@
-
 /* =========================================
    NATIONAL DIRECTORY OF PUBLIC LIBRARIES
    OFFICIAL BRANDING: BLUE + RED
@@ -34,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: var(--header-height, 86px);
 }
 
 body {
@@ -141,11 +140,13 @@ select {
 
 .hero {
   width: 100%;
-  height: clamp(300px, 38vw, 520px);
+  /* Header + hero fit exactly one screen */
+  height: clamp(320px, calc(100vh - var(--header-height, 86px)), 780px);
+  height: clamp(320px, calc(100svh - var(--header-height, 86px)), 780px);
   min-height: 0;
 
   background-image: url("./header-banner.png");
-  background-size: 100% 100%;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 
