@@ -341,15 +341,18 @@ function displayLibraries(results) {
     const card = document.createElement("div");
 
     card.className = "library-card";
+    card.style.display = "flex";
+    card.style.flexDirection = "column";
 
     card.innerHTML = `
-      <div class="library-card-content">
+      <div class="library-card-content" style="display: flex; flex-direction: column; flex: 1; gap: 16px;">
 
         <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
 
         <button
           type="button"
           class="view-details-btn"
+          style="margin-top: auto; align-self: flex-start;"
         >
           View Library Details
         </button>
