@@ -455,38 +455,31 @@ function showLibraryDetails(library) {
     <div class="profile-details">
 
       <div class="profile-detail-item">
-        <strong>Public Library ID</strong>
-        <p>${escapeHTML(library.pplid || "Not available")}</p>
+        <p><strong style="display: inline;">Public Library ID:</strong> ${escapeHTML(library.pplid || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
-        <strong>Official Address</strong>
-        <p>${escapeHTML(library.address || "Not available")}</p>
+        <p><strong style="display: inline;">Official Address:</strong> ${escapeHTML(library.address || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
-        <strong>Province</strong>
-        <p>${escapeHTML(library.province || "Not available")}</p>
+        <p><strong style="display: inline;">Province:</strong> ${escapeHTML(library.province || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
-        <strong>Library Type</strong>
-        <p>${escapeHTML(library.type || "Not available")}</p>
+        <p><strong style="display: inline;">Library Type:</strong> ${escapeHTML(library.type || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
-        <strong>Official Email</strong>
-        <p>${escapeHTML(library.email || "Not available")}</p>
+        <p><strong style="display: inline;">Official Email:</strong> ${escapeHTML(library.email || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
-        <strong>Operating Hours</strong>
-        <p>${escapeHTML(library.hours || "Not available")}</p>
+        <p><strong style="display: inline;">Operating Hours:</strong> ${escapeHTML(library.hours || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
-        <strong>Directory Status</strong>
-        <p>${escapeHTML(library.status || "Not specified")}</p>
+        <p><strong style="display: inline;">Directory Status:</strong> ${escapeHTML(library.status || "Not specified")}</p>
       </div>
 
     </div>
