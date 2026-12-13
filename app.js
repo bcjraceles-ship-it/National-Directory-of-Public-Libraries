@@ -305,7 +305,13 @@ function showInitialDirectoryMessage() {
 function getStatusBadgeHTML(status) {
   const value = String(status || "").trim();
 
-  if (value === "" || value === "-") return "";
+  // Fixed-height slot so every card keeps the same layout,
+  // even when a library has no status.
+  const slotStyle = "height: 26px; display: flex; align-items: center;";
+
+  if (value === "" || value === "-") {
+    return `<div style="${slotStyle}"></div>`;
+  }
 
   const normalized = normalizeText(value);
 
@@ -325,23 +331,25 @@ function getStatusBadgeHTML(status) {
   }
 
   return `
-    <span
-      class="library-status"
-      style="
-        align-self: flex-start;
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        background: ${background};
-        color: ${color};
-      "
-    >
-      ${escapeHTML(value)}
-    </span>
+    <div style="${slotStyle}">
+      <span
+        class="library-status"
+        style="
+          display: inline-block;
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          background: ${background};
+          color: ${color};
+        "
+      >
+        ${escapeHTML(value)}
+      </span>
+    </div>
   `;
 }
 
@@ -397,20 +405,23 @@ function displayLibraries(results) {
 
     const locationHTML = location
       ? `
-        <p class="library-location" style="margin: 0;">
+        <p class="library-location" style="margin: 0; line-height: 1.4;">
           ${escapeHTML(location)}
         </p>
       `
       : "";
 
     card.innerHTML = `
-      <div class="library-card-content" style="display: flex; flex-direction: column; flex: 1; gap: 16px;">
+      <div class="library-card-content" style="display: flex; flex-direction: column; flex: 1; gap: 12px;">
 
-        <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
-
-        ${locationHTML}
+        <h3
+          title="${escapeHTML(library.name || "Unnamed Library")}"
+          style="margin: 0; line-height: 1.35; min-height: 4.05em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;"
+        >${escapeHTML(library.name || "Unnamed Library")}</h3>
 
         ${getStatusBadgeHTML(library.status)}
+
+        ${locationHTML}
 
         <button
           type="button"
