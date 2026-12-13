@@ -320,11 +320,11 @@ function getStatusBadgeHTML(status) {
 
   if (normalized.includes("closed")) {
     // CLOSED and TEMPORARILY CLOSED
-    background = "#c62828";
-    color = "#ffffff";
+    background = "#ffb3b3";
+    color = "#5c0a0a";
   } else if (normalized === "inactive") {
-    background = "#ffc107";
-    color = "#3b2f00";
+    background = "#fff0a6";
+    color = "#5c4a00";
   } else if (normalized === "active") {
     background = "#8ecbff";
     color = "#06315c";
