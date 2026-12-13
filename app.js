@@ -342,25 +342,10 @@ function displayLibraries(results) {
 
     card.className = "library-card";
 
-    const location = [library.municipality, library.province]
-      .map(part => part.trim())
-      .filter(Boolean)
-      .join(", ");
-
-    const locationHTML = location
-      ? `
-        <p class="library-location">
-          ${escapeHTML(location)}
-        </p>
-      `
-      : "";
-
     card.innerHTML = `
       <div class="library-card-content">
 
         <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
-
-        ${locationHTML}
 
         <button
           type="button"
@@ -462,16 +447,9 @@ function showLibraryDetails(library) {
 
   if (!dialog || !profileContent) return;
 
-  const location = [library.municipality, library.province]
-    .map(part => part.trim())
-    .filter(Boolean)
-    .join(", ");
-
   profileContent.innerHTML = `
     <div class="profile-header">
       <h2>${escapeHTML(library.name || "Unnamed Library")}</h2>
-
-      <p>${escapeHTML(location)}</p>
     </div>
 
     <div class="profile-details">
@@ -482,6 +460,11 @@ function showLibraryDetails(library) {
       </div>
 
       <div class="profile-detail-item">
+        <strong>Official Address</strong>
+        <p>${escapeHTML(library.address || "Not available")}</p>
+      </div>
+
+      <div class="profile-detail-item">
         <strong>Province</strong>
         <p>${escapeHTML(library.province || "Not available")}</p>
       </div>
@@ -489,11 +472,6 @@ function showLibraryDetails(library) {
       <div class="profile-detail-item">
         <strong>Library Type</strong>
         <p>${escapeHTML(library.type || "Not available")}</p>
-      </div>
-
-      <div class="profile-detail-item">
-        <strong>Official Address</strong>
-        <p>${escapeHTML(library.address || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
