@@ -1,4 +1,3 @@
-
 /* =========================================================
    NATIONAL DIRECTORY OF AFFILIATED PUBLIC LIBRARIES
    National Library of the Philippines
@@ -343,19 +342,16 @@ function displayLibraries(results) {
 
     card.className = "library-card";
 
-    const regionHTML = library.region.trim()
-      ? `
-        <p class="library-region">
-          ${escapeHTML(library.region)}
-        </p>
-      `
-      : "";
+    const location = [library.municipality, library.province]
+      .map(part => part.trim())
+      .filter(Boolean)
+      .join(", ");
 
-    const statusHTML = library.status.trim()
+    const locationHTML = location
       ? `
-        <div class="library-status">
-          ${escapeHTML(library.status)}
-        </div>
+        <p class="library-location">
+          ${escapeHTML(location)}
+        </p>
       `
       : "";
 
@@ -364,13 +360,7 @@ function displayLibraries(results) {
 
         <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
 
-        <p class="library-pplid">
-          PPLID: ${escapeHTML(library.pplid || "Not available")}
-        </p>
-
-        ${regionHTML}
-
-        ${statusHTML}
+        ${locationHTML}
 
         <button
           type="button"
@@ -472,20 +462,16 @@ function showLibraryDetails(library) {
 
   if (!dialog || !profileContent) return;
 
+  const location = [library.municipality, library.province]
+    .map(part => part.trim())
+    .filter(Boolean)
+    .join(", ");
+
   profileContent.innerHTML = `
     <div class="profile-header">
-      <span class="library-type">
-        ${escapeHTML(library.type || "Public Library")}
-      </span>
-
       <h2>${escapeHTML(library.name || "Unnamed Library")}</h2>
 
-      <p>
-        ${escapeHTML(library.municipality)}
-        ${library.province
-          ? ", " + escapeHTML(library.province)
-          : ""}
-      </p>
+      <p>${escapeHTML(location)}</p>
     </div>
 
     <div class="profile-details">
@@ -496,18 +482,8 @@ function showLibraryDetails(library) {
       </div>
 
       <div class="profile-detail-item">
-        <strong>Region</strong>
-        <p>${escapeHTML(library.region || "Not available")}</p>
-      </div>
-
-      <div class="profile-detail-item">
         <strong>Province</strong>
         <p>${escapeHTML(library.province || "Not available")}</p>
-      </div>
-
-      <div class="profile-detail-item">
-        <strong>City / Municipality</strong>
-        <p>${escapeHTML(library.municipality || "Not available")}</p>
       </div>
 
       <div class="profile-detail-item">
@@ -528,21 +504,6 @@ function showLibraryDetails(library) {
       <div class="profile-detail-item">
         <strong>Operating Hours</strong>
         <p>${escapeHTML(library.hours || "Not available")}</p>
-      </div>
-
-      <div class="profile-detail-item">
-        <strong>Official Website</strong>
-        <p>
-          ${
-            library.website
-              ? `<a href="${escapeHTML(library.website)}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                   Visit Website
-                 </a>`
-              : "Not available"
-          }
-        </p>
       </div>
 
       <div class="profile-detail-item">
