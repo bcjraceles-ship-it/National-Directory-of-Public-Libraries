@@ -344,10 +344,25 @@ function displayLibraries(results) {
     card.style.display = "flex";
     card.style.flexDirection = "column";
 
+    const location = [library.municipality, library.province]
+      .map(part => part.trim())
+      .filter(Boolean)
+      .join(", ");
+
+    const locationHTML = location
+      ? `
+        <p class="library-location" style="margin: 0;">
+          ${escapeHTML(location)}
+        </p>
+      `
+      : "";
+
     card.innerHTML = `
       <div class="library-card-content" style="display: flex; flex-direction: column; flex: 1; gap: 16px;">
 
         <h3>${escapeHTML(library.name || "Unnamed Library")}</h3>
+
+        ${locationHTML}
 
         <button
           type="button"
