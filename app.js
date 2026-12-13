@@ -326,8 +326,8 @@ function getStatusBadgeHTML(status) {
     background = "#ffc107";
     color = "#3b2f00";
   } else if (normalized === "active") {
-    background = "#0047ab";
-    color = "#ffffff";
+    background = "#8ecbff";
+    color = "#06315c";
   }
 
   return `
