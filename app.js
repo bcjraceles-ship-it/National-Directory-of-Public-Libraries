@@ -16,6 +16,9 @@ const CSV_URL =
 
 let libraries = [];
 
+// Column position of the Directory Status in the sheet (detected from the header row).
+let statusColumn = 9;
+
 
 /* =========================================================
    2. GENERAL HELPERS
@@ -122,8 +125,7 @@ function prepareLibrary(row) {
     address: row[6] || "",
     email: row[7] || "",
     hours: row[8] || "",
-    website: row[9] || "",
-    status: row[10] || ""
+    status: (row[statusColumn] || "").trim()
   };
 }
 
@@ -566,8 +568,7 @@ function downloadDirectory() {
     "Official Address",
     "Official Email",
     "Operating Hours",
-    "Official Website",
-    "Status"
+    "Directory Status"
   ];
 
   const rows = libraries.map(library => [
@@ -580,7 +581,6 @@ function downloadDirectory() {
     library.address,
     library.email,
     library.hours,
-    library.website,
     library.status
   ]);
 
@@ -639,6 +639,23 @@ async function loadLibraries() {
 
     const csvText = await response.text();
     const rows = parseCSV(csvText);
+
+    // Find the Directory Status column by its header name.
+    const headerRow = (rows[0] || []).map(normalizeText);
+
+    let detectedStatusColumn = headerRow.findIndex(header =>
+      header.includes("directory status")
+    );
+
+    if (detectedStatusColumn < 0) {
+      detectedStatusColumn = headerRow.findIndex(header =>
+        header.includes("status")
+      );
+    }
+
+    if (detectedStatusColumn >= 0) {
+      statusColumn = detectedStatusColumn;
+    }
 
     libraries = rows
       .slice(1)
